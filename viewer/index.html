@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swarm-show viewer</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #030308; color: #e8e8f0;
+    font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; overflow: hidden; }
+  #canvas-wrap { position: fixed; inset: 0; }
+  .hud { position: fixed; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #scene-box { top: 14px; left: 16px; max-width: 60vw; }
+  #scene-name { font-size: 22px; font-weight: 600; }
+  #scene-caption { font-size: 15px; opacity: 0.85; margin-top: 2px; }
+  #status-box { top: 14px; right: 16px; text-align: right; }
+  #clock { font: 600 20px/1.2 ui-monospace, Menlo, monospace; }
+  #thinking { margin-top: 4px; color: #ffcf5a; display: none; }
+  #thinking::before { content: "\25CF "; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  #prompt { bottom: 72px; left: 50%; transform: translateX(-50%); max-width: 70vw; text-align: center;
+    background: rgba(20, 20, 40, 0.7); padding: 6px 12px; border-radius: 6px; display: none; font-size: 16px; }
+  #error { top: 60px; left: 16px; right: 16px; color: #ff8080; white-space: pre-wrap; display: none;
+    background: rgba(40, 0, 0, 0.8); padding: 8px; border-radius: 6px; pointer-events: auto; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; background: rgba(10, 10, 20, 0.85); }
+  #bar button, #bar select { background: #1d1d30; color: #e8e8f0; border: 1px solid #3a3a55; border-radius: 4px;
+    padding: 4px 8px; font: inherit; cursor: pointer; }
+  #bar label { white-space: nowrap; user-select: none; cursor: pointer; }
+  #scrub-wrap { position: relative; flex: 1; height: 22px; }
+  #scrub { position: absolute; inset: 0; width: 100%; margin: 0; }
+  #markers { position: absolute; left: 0; right: 0; top: -6px; height: 6px; pointer-events: none; }
+  .marker { position: absolute; width: 2px; height: 8px; background: #7fb0ff; transform: translateX(-1px); }
+</style>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+<div id="scene-box" class="hud"><div id="scene-name"></div><div id="scene-caption"></div></div>
+<div id="status-box" class="hud"><div id="clock">0:00.0</div><div id="thinking">model thinking</div></div>
+<div id="prompt" class="hud"></div>
+<div id="error"></div>
+<div id="bar">
+  <button id="play" title="Play / pause (space)">Play</button>
+  <div id="scrub-wrap"><div id="markers"></div><input id="scrub" type="range" min="0" max="1" step="0.01" value="0"></div>
+  <select id="speed" title="Playback speed">
+    <option value="0.5">0.5x</option><option value="1" selected>1x</option>
+    <option value="2">2x</option><option value="4">4x</option>
+  </select>
+  <button id="audience-view">Audience view</button>
+  <label><input id="show-fence" type="checkbox" checked> Fence</label>
+  <label><input id="show-grid" type="checkbox" checked> Grid</label>
+  <label><input id="show-dark" type="checkbox"> Dark drones</label>
+</div>
+<script>
+  // Show any uncaught error on the page instead of failing silently.
+  window.showViewerError = function (msg) {
+    var el = document.getElementById("error");
+    el.style.display = "block";
+    el.textContent += (el.textContent ? "\n" : "") + msg;
+  };
+  window.addEventListener("error", function (e) { window.showViewerError("Error: " + (e.message || e)); });
+  window.addEventListener("unhandledrejection", function (e) {
+    window.showViewerError("Error: " + ((e.reason && e.reason.message) || e.reason));
+  });
+</script>
+<script type="module" src="./viewer.js"
+  onerror="showViewerError('Could not load viewer.js or three.js from the CDN (are you offline?).')"></script>
+</body>
+</html>
