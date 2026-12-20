@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+*.npz
+*.mp4
+.DS_Store
+.env
+.venv-cf/
+MUJOCO_LOG.TXT
