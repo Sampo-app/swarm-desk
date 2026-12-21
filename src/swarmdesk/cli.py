@@ -218,7 +218,7 @@ def cmd_design(args) -> int:
         out.write_text(json.dumps(plan.to_spec(), indent=2))
     else:
         out = plan.save()
-    print(f"\nsaved {out}\nfly and record it:  uv run swarmshow run {out} --mode scripted --out out/{out.stem}")
+    print(f"\nsaved {out}\nfly and record it:  uv run swarmdesk run {out} --mode scripted --out out/{out.stem}")
     return 0
 
 
@@ -233,7 +233,7 @@ def cmd_skyc(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="swarmshow", description=__doc__)
+    p = argparse.ArgumentParser(prog="swarmdesk", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="fly a show in simulation and save the recording")

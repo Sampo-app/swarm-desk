@@ -7,19 +7,19 @@ set -e
 cd "$(dirname "$0")/.."
 mkdir -p out
 
-uv run swarmshow run shows/demo.json --mode scripted --out out/scripted
-uv run swarmshow run shows/demo.json --mode scripted --out out/scripted_wind --wind 4 1 0 --gust 1.5 --noise 0.05
+uv run swarmdesk run shows/demo.json --mode scripted --out out/scripted
+uv run swarmdesk run shows/demo.json --mode scripted --out out/scripted_wind --wind 4 1 0 --gust 1.5 --noise 0.05
 # the storm case is expected to be refused by the preflight check (exit code 3)
-uv run swarmshow run shows/demo.json --mode scripted --out out/scripted_storm --wind 7 2 0 --gust 3 --noise 0.10 || true
-uv run swarmshow render out/scripted.npz --out out/scripted.mp4
-uv run swarmshow skyc out/scripted.npz
+uv run swarmdesk run shows/demo.json --mode scripted --out out/scripted_storm --wind 7 2 0 --gust 3 --noise 0.10 || true
+uv run swarmdesk render out/scripted.npz --out out/scripted.mp4
+uv run swarmdesk skyc out/scripted.npz
 
 if [ "$1" = "live" ]; then
-  uv run swarmshow run shows/demo.json --mode live --backend "${2:-api}" --out out/live
-  uv run swarmshow run out/live.scenes.json --mode scripted --out out/live_replay
-  uv run swarmshow metrics out/live_replay.npz --compare out/live.npz --out out/replay_vs_live.md
-  uv run swarmshow render out/live.npz --out out/live.mp4
-  uv run swarmshow skyc out/live.npz
+  uv run swarmdesk run shows/demo.json --mode live --backend "${2:-api}" --out out/live
+  uv run swarmdesk run out/live.scenes.json --mode scripted --out out/live_replay
+  uv run swarmdesk metrics out/live_replay.npz --compare out/live.npz --out out/replay_vs_live.md
+  uv run swarmdesk render out/live.npz --out out/live.mp4
+  uv run swarmdesk skyc out/live.npz
   if [ -x .venv-cf/bin/python ]; then
     .venv-cf/bin/python scripts/tier2_crazyflow.py out/live.npz --drones 500 --out out/live.tier2.json
   fi

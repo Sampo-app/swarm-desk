@@ -7,7 +7,7 @@ as state setpoints and reports how well real quadrotor dynamics track it.
 Run with the separate Crazyflow environment:
     .venv-cf/bin/python scripts/tier2_crazyflow.py out/scripted.npz --drones 40 --t0 28 --t1 75
 
-It reads the .npz directly (numpy only), so it does not need swarmshow installed.
+It reads the .npz directly (numpy only), so it does not need swarmdesk installed.
 """
 
 from __future__ import annotations

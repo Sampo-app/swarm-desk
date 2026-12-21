@@ -1,4 +1,4 @@
-// swarm-show studio. Plain ES module, no build step; three.js comes from the import map.
+// swarm-desk studio. Plain ES module, no build step; three.js comes from the import map.
 // Spec: docs/STUDIO.md. Markup and styling: studio.html (ids, classes and <template>s are the contract).
 //
 // World frame: x = audience's right, y = away from audience, z = up. three.js is y-up, so every
@@ -538,7 +538,7 @@ async function main() {
     const title = (s && s.title) || (s && s.status === "drafting" ? "New show" : "Untitled show");
     $("show-title").textContent = title;
     $("show-title").title = (s && s.brief) || "";
-    document.title = s && (hasShow() || busy()) ? `${title} \u00b7 Swarm show studio` : "Swarm show studio";
+    document.title = s && (hasShow() || busy()) ? `${title} \u00b7 Swarm Desk` : "Swarm Desk";
     const sf = s && s.safety && typeof s.safety === "object" ? s.safety : null;
     const ms = sf ? num(sf.min_sep) : null;
     $("t-sep").textContent = ms === null ? "\u2013" : `${ms.toFixed(2)} m`;
@@ -579,7 +579,7 @@ async function main() {
   }
 
   // The hint for a first visit goes away for good once the person has played, scrubbed or picked a scene.
-  const KNOWS_KEY = "swarmshow.knows";
+  const KNOWS_KEY = "swarmdesk.knows";
   let knows = false;
   try {
     knows = localStorage.getItem(KNOWS_KEY) === "1";
@@ -817,7 +817,7 @@ async function main() {
   });
 
   // The list can be put away to give the sky the width. The choice is remembered.
-  const RAIL_KEY = "swarmshow.rail";
+  const RAIL_KEY = "swarmdesk.rail";
   function renderRail() {
     const open = document.body.dataset.rail !== "closed";
     $("rail-toggle").setAttribute("aria-expanded", String(open));

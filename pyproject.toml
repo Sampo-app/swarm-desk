@@ -1,5 +1,5 @@
 [project]
-name = "swarmshow"
+name = "swarmdesk"
 version = "0.1.0"
 description = "Live LLM-choreographed drone light shows with a deterministic safety layer"
 requires-python = ">=3.12,<3.13"
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-swarmshow = "swarmshow.cli:main"
+swarmdesk = "swarmdesk.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
@@ -22,7 +22,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/swarmshow"]
+packages = ["src/swarmdesk"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

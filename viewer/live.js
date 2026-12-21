@@ -1,4 +1,4 @@
-// swarm-show live page. Plain ES module, no build step; three.js comes from the import map.
+// swarm-desk live page. Plain ES module, no build step; three.js comes from the import map.
 // Protocol: docs/LIVE_APP.md. The server serves this file at /live.js and the page at /.
 //
 // World frame: x = audience's right, y = away from audience, z = up. three.js is y-up, so every

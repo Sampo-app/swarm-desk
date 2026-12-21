@@ -13,12 +13,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from swarmshow.live_server import LiveShow, make_handler
-import swarmshow.studio as studio_module
-from swarmshow.llm import Completion, drones_for_brief
-from swarmshow.shapes import build_formation
-from swarmshow.studio import Busy, Library, Studio, refit_scene
-from swarmshow.types import EditOp, EditPlan, Limits, OutlineItem, Scene, SceneResult, ShowOutline
+from swarmdesk.live_server import LiveShow, make_handler
+import swarmdesk.studio as studio_module
+from swarmdesk.llm import Completion, drones_for_brief
+from swarmdesk.shapes import build_formation
+from swarmdesk.studio import Busy, Library, Studio, refit_scene
+from swarmdesk.types import EditOp, EditPlan, Limits, OutlineItem, Scene, SceneResult, ShowOutline
 
 DEMO = json.loads((Path(__file__).parents[1] / "shows" / "demo.json").read_text())
 LIMITS = replace(Limits(), n_drones=60)
@@ -223,7 +223,7 @@ def test_studio_over_http_and_fly():
 
     try:
         page = get("/", raw=True).lower()
-        assert b"swarm show studio" in page and b'id="go"' in page and b'id="timeline"' in page
+        assert b"swarm desk" in page and b'id="go"' in page and b'id="timeline"' in page
         assert get("/api/studio")["status"] == "empty"
         assert get("/api/studio/version")["live"] is False and get("/api/studio/version")["state"] == "ground"
         with pytest.raises(urllib.error.HTTPError) as nothing:
@@ -348,7 +348,7 @@ def test_a_brief_can_name_the_fleet():
 
 
 def test_the_model_is_briefed_for_the_fleet_it_writes_for():
-    from swarmshow.llm import ClaudeCodeChoreographer
+    from swarmdesk.llm import ClaudeCodeChoreographer
 
     writer = ClaudeCodeChoreographer(Limits())
     bigger = writer.for_fleet(replace(Limits(), n_drones=1000))

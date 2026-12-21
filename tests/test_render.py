@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from swarmshow import render
-from swarmshow.render import make_camera, project, render_frame, render_video
-from swarmshow.types import Limits, Recording
+from swarmdesk import render
+from swarmdesk.render import make_camera, project, render_frame, render_video
+from swarmdesk.types import Limits, Recording
 
 LIMITS = Limits()
 OUT_DIR = Path(__file__).resolve().parents[1] / "out"

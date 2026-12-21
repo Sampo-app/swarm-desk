@@ -97,7 +97,7 @@ class ShowPlan:
         return [(i, it.scene, it.formation) for i, it in enumerate(self.items) if it.status == "ready"]
 
     def to_spec(self) -> dict:
-        """A show file that `swarmshow run --mode scripted` can fly and record."""
+        """A show file that `swarmdesk run --mode scripted` can fly and record."""
         scenes = [it.scene.model_dump() for it in self.items if it.scene is not None and it.status != "dropped"]
         return {"title": self.title, "brief": self.brief, "duration_s": float(self.estimate_s or self.duration_s),
                 "prompts": [], "scenes": scenes}

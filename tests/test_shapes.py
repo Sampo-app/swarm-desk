@@ -3,9 +3,9 @@ import time
 import numpy as np
 import pytest
 
-from swarmshow.geom import in_fence, min_pairwise_distance
-from swarmshow.shapes import build_formation
-from swarmshow.types import Formation, Limits, LightFx, Motion, Part, Scene, SceneError
+from swarmdesk.geom import in_fence, min_pairwise_distance
+from swarmdesk.shapes import build_formation
+from swarmdesk.types import Formation, Limits, LightFx, Motion, Part, Scene, SceneError
 
 LIM = Limits()
 KINDS = ["ring", "disc", "sphere", "line", "polyline", "polygon", "helix", "box", "torus", "text", "heart", "star", "spiral"]

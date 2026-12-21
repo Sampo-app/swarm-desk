@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from swarmshow.geom import MINJERK_PEAK_ACCEL, MINJERK_PEAK_SPEED, minjerk
-from swarmshow.sim import SwarmSim, _ou_coeffs
-from swarmshow.types import Limits, SimParams
+from swarmdesk.geom import MINJERK_PEAK_ACCEL, MINJERK_PEAK_SPEED, minjerk
+from swarmdesk.sim import SwarmSim, _ou_coeffs
+from swarmdesk.types import Limits, SimParams
 
 L = Limits()
 DT = 0.05

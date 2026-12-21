@@ -1,4 +1,4 @@
-# swarm-show build spec
+# swarm-desk build spec
 
 Live LLM-choreographed drone light show, 500 drones, with a deterministic safety
 layer. Target: Robotics' First Exam, drone swarms track (apply by 2026-12-22).
@@ -17,9 +17,9 @@ The LLM never outputs coordinates per drone and never bypasses the planner.
 
 ## Shared contracts (read these first, do not edit them)
 
-- `src/swarmshow/types.py`: Limits, Scene DSL (Part, Motion, LightFx, Scene), Formation,
+- `src/swarmdesk/types.py`: Limits, Scene DSL (Part, Motion, LightFx, Scene), Formation,
   SimParams, Recording (save/load), ShowContext, SceneResult, Choreographer, SceneError, PlanError.
-- `src/swarmshow/geom.py`: minjerk, smoothstep, min_pairwise_distance, rot_z, local_to_world,
+- `src/swarmdesk/geom.py`: minjerk, smoothstep, min_pairwise_distance, rot_z, local_to_world,
   in_fence, ground_grid, hex_to_rgb.
 
 World frame, metres: x = audience's right, y = away from audience, z = up.
@@ -40,7 +40,7 @@ straight-line motion, two formations spaced >= s give in-flight clearance >= s /
 
 ## Module A: shapes (owner: agent A)
 
-Files: `src/swarmshow/shapes.py`, `tests/test_shapes.py`
+Files: `src/swarmdesk/shapes.py`, `tests/test_shapes.py`
 
     def build_formation(scene: Scene, limits: Limits, seed: int = 0) -> Formation
 
@@ -84,7 +84,7 @@ Tests: each primitive alone, a mixed 5-part scene, overlapping parts, 500 drones
 
 ## Module B: planner (owner: agent B)
 
-Files: `src/swarmshow/planner.py`, `tests/test_planner.py`
+Files: `src/swarmdesk/planner.py`, `tests/test_planner.py`
 
     def assign(start: np.ndarray, goal: np.ndarray) -> np.ndarray
         # perm with drone i -> goal[perm[i]], minimising the sum of squared distances
@@ -150,7 +150,7 @@ ramp-down; a spin that would leave the fence is weakened or dropped; HoldPlan re
 
 ## Module C: sim and metrics (owner: agent C)
 
-Files: `src/swarmshow/sim.py`, `src/swarmshow/metrics.py`, `tests/test_sim.py`, `tests/test_metrics.py`
+Files: `src/swarmdesk/sim.py`, `src/swarmdesk/metrics.py`, `tests/test_sim.py`, `tests/test_metrics.py`
 
     class SwarmSim:
         def __init__(self, positions0: np.ndarray, limits: Limits,
@@ -191,7 +191,7 @@ error, usage. Rejected events have null t_depart / t_arrive. Treat any missing k
 
 ## Module D: render (owner: agent D)
 
-Files: `src/swarmshow/render.py`, `tests/test_render.py`
+Files: `src/swarmdesk/render.py`, `tests/test_render.py`
 
     def render_frame(rec, t: float, limits: Limits, *, width=1280, height=720, camera="audience",
                      use_actual=True, hud=True) -> PIL.Image.Image
@@ -212,7 +212,7 @@ check size, non-black pixels, and that the mp4 exists and is non-empty.
 
 ## Module E: web viewer (owner: agent E)
 
-Files: `src/swarmshow/export_web.py`, `viewer/index.html`, `viewer/viewer.js`, `tests/test_export_web.py`
+Files: `src/swarmdesk/export_web.py`, `viewer/index.html`, `viewer/viewer.js`, `tests/test_export_web.py`
 
     def export_web(rec, out_dir, hz: float = 10.0) -> Path
         # writes show.json (fps, n_drones, n_frames, limits, events, prompt_log, meta),
@@ -225,9 +225,9 @@ wireframe, ground grid. Linear interpolation between frames.
 
 ## Lead (wiring)
 
-Files: `src/swarmshow/llm.py` (Claude choreographer), `src/swarmshow/engine.py` (virtual-time live
-loop, light effects, recording), `src/swarmshow/cli.py`, `shows/*.json`, `tests/test_engine.py`,
-later `src/swarmshow/export_skyc.py` and `docs/PROPOSAL.md`.
+Files: `src/swarmdesk/llm.py` (Claude choreographer), `src/swarmdesk/engine.py` (virtual-time live
+loop, light effects, recording), `src/swarmdesk/cli.py`, `shows/*.json`, `tests/test_engine.py`,
+later `src/swarmdesk/export_skyc.py` and `docs/PROPOSAL.md`.
 
 Verification by the lead: full test suite, scripted show end to end, live LLM show end to end,
 metrics report, rendered clip inspected frame by frame, baseline comparison.

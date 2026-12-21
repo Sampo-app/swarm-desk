@@ -271,7 +271,7 @@ class ClaudeCodeChoreographer(_ClaudeWriter):
         self._limits = limits
         self._system = system_prompt(limits)
         self._schemas: dict[type, str] = {}
-        self._cwd = tempfile.mkdtemp(prefix="swarmshow-")  # empty folder: no project instructions leak in
+        self._cwd = tempfile.mkdtemp(prefix="swarmdesk-")  # empty folder: no project instructions leak in
 
     def _complete(self, user: str, schema: type[BaseModel]) -> Completion:
         import subprocess

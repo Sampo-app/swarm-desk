@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from swarmshow.engine import EngineConfig, ShowEngine, ShowSpec
-from swarmshow.geom import ground_grid, min_pairwise_distance
-from swarmshow.llm import ScriptedChoreographer
-from swarmshow.types import Limits, Scene, SceneResult, SimParams
+from swarmdesk.engine import EngineConfig, ShowEngine, ShowSpec
+from swarmdesk.geom import ground_grid, min_pairwise_distance
+from swarmdesk.llm import ScriptedChoreographer
+from swarmdesk.types import Limits, Scene, SceneResult, SimParams
 
 DEMO = json.loads((Path(__file__).parents[1] / "shows" / "demo.json").read_text())
 LIMITS = replace(Limits(), n_drones=80)

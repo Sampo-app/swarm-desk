@@ -4,8 +4,8 @@ import re
 import numpy as np
 import pytest
 
-from swarmshow.metrics import compare, compute_metrics, format_report
-from swarmshow.types import Limits, Recording
+from swarmdesk.metrics import compare, compute_metrics, format_report
+from swarmdesk.types import Limits, Recording
 
 L = Limits()
 FPS = 20.0

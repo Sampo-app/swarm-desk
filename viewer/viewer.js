@@ -1,6 +1,6 @@
-// swarm-show web viewer. Plain ES module, no build step; three.js comes from the import map.
+// swarm-desk web viewer. Plain ES module, no build step; three.js comes from the import map.
 //
-// Data (written by swarmshow.export_web): show.json, pos.bin (float32 LE, F*N*3, metres),
+// Data (written by swarmdesk.export_web): show.json, pos.bin (float32 LE, F*N*3, metres),
 // rgb.bin (uint8, F*N*3). Show frame: x = audience's right, y = away from audience, z = up.
 // three.js is y-up, so every point maps (x, y, z) -> (x, z, -y). That keeps it right-handed:
 // the audience (negative y) ends up at positive three.js z, looking toward -z.

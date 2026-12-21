@@ -1,6 +1,6 @@
 # Studio: design a show, scrub it, steer it by talking
 
-`uv run swarmshow live` opens the studio at `/`. The older request-only page stays at `/live.html`.
+`uv run swarmdesk live` opens the studio at `/`. The older request-only page stays at `/live.html`.
 
 Every show is its own session, the way a conversation is in a chat app. The list on the left holds
 them, newest first; "New show" starts a blank one and never touches the others; each keeps its own
@@ -48,7 +48,7 @@ read as a copy of that app: similar in spirit was asked for, not the same skin.
   amber only for trouble (the safety check failed, an older version is open).
 
 Files: `viewer/studio.html` (markup and ALL styling, owned by the lead: the visual design is
-settled there), `viewer/studio.js` (behaviour), `src/swarmshow/studio.py` and `live_server.py` (lead).
+settled there), `viewer/studio.js` (behaviour), `src/swarmdesk/studio.py` and `live_server.py` (lead).
 
 ## Protocol
 
@@ -226,7 +226,7 @@ The show (`#panel`)
   the sentence is its tooltip). Hidden until there is something to play.
 - `#status`: empty unless there is something to say: the first-visit hint ("Play to watch · drag
   the timeline to scrub · click a scene to change it", gone for good after the first play, drag or
-  click: localStorage `swarmshow.knows`), scenes left out, loading the preview, what to do in the
+  click: localStorage `swarmdesk.knows`), scenes left out, loading the preview, what to do in the
   air, a short confirmation (export saved, landed) or what went wrong.
 
 On the ground (preview)

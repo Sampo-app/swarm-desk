@@ -8,8 +8,8 @@ import time
 import numpy as np
 import pytest
 
-from swarmshow import geom
-from swarmshow.planner import (
+from swarmdesk import geom
+from swarmdesk.planner import (
     RAMP_MAX_S,
     RAMP_S,
     TRANSITION_MARGIN,
@@ -21,7 +21,7 @@ from swarmshow.planner import (
     plan_transition,
     verify_frames,
 )
-from swarmshow.types import Limits, Motion, PlanError
+from swarmdesk.types import Limits, Motion, PlanError
 
 L = Limits()
 DT = 0.05
@@ -617,7 +617,7 @@ def test_huge_amplitude_is_clamped_and_safe(kind, wall):
     plan = plan_hold(wall, wall.mean(0), Motion(kind=kind, period_s=20.0, amplitude=1e9), L)
     assert len(plan.notes) == 1 and "1000000000" in plan.notes[0], plan.notes
     if plan.kind == kind:
-        from swarmshow.planner import HOLD_MAX_AMPLITUDE
+        from swarmdesk.planner import HOLD_MAX_AMPLITUDE
 
         assert plan.amplitude <= HOLD_MAX_AMPLITUDE[kind]
     _check_plan_frames(plan)
@@ -697,8 +697,8 @@ def test_ramp_adapts_to_amplitude(wall):
 # transition styles
 # --------------------------------------------------------------------------
 
-from swarmshow import planner as _planner  # noqa: E402
-from swarmshow.planner import (  # noqa: E402
+from swarmdesk import planner as _planner  # noqa: E402
+from swarmdesk.planner import (  # noqa: E402
     BURST_MAX_FACTOR,
     BurstTransition,
     RippleTransition,

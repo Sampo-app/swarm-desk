@@ -11,10 +11,10 @@ from pathlib import Path
 
 import numpy as np
 
-from swarmshow.engine import EngineConfig, ShowEngine, ShowSpec
-from swarmshow.geom import min_pairwise_distance
-from swarmshow.live_server import LiveShow, make_handler
-from swarmshow.types import Limits, Scene, SceneResult
+from swarmdesk.engine import EngineConfig, ShowEngine, ShowSpec
+from swarmdesk.geom import min_pairwise_distance
+from swarmdesk.live_server import LiveShow, make_handler
+from swarmdesk.types import Limits, Scene, SceneResult
 
 DEMO = json.loads((Path(__file__).parents[1] / "shows" / "demo.json").read_text())
 LIMITS = replace(Limits(), n_drones=60)
@@ -214,9 +214,9 @@ def test_http_protocol():
 
 # ------------------------------------------------------------------ show mode
 
-from swarmshow.llm import Completion  # noqa: E402
-from swarmshow.showmode import design_show  # noqa: E402
-from swarmshow.types import OutlineItem, ShowOutline  # noqa: E402
+from swarmdesk.llm import Completion  # noqa: E402
+from swarmdesk.showmode import design_show  # noqa: E402
+from swarmdesk.types import OutlineItem, ShowOutline  # noqa: E402
 
 
 class ShowChoreographer(SlowChoreographer):

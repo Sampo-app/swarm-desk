@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from swarmshow.export_web import export_web
-from swarmshow.types import Limits, Recording
+from swarmdesk.export_web import export_web
+from swarmdesk.types import Limits, Recording
 
 REPO = Path(__file__).resolve().parents[1]
 

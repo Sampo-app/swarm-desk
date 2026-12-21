@@ -4,8 +4,8 @@ import zipfile
 
 import numpy as np
 
-from swarmshow.export_skyc import build_show, export_skyc, light_program, to_skybrush_axes, varuint
-from swarmshow.types import Limits, Recording
+from swarmdesk.export_skyc import build_show, export_skyc, light_program, to_skybrush_axes, varuint
+from swarmdesk.types import Limits, Recording
 
 L = Limits()
 

@@ -1,11 +1,11 @@
 # Live app: type a request, watch the swarm fly it
 
-`uv run swarmshow live` starts a local server and opens a page. The swarm sits on the ground,
+`uv run swarmdesk live` starts a local server and opens a page. The swarm sits on the ground,
 lights off. The user types a request ("make a giant heart"). The model writes a scene, the safety
 layer plans it, and the drones fly it in real time (20 Hz, wall clock). Further requests change
 the picture. "Land" brings the swarm home; a new request takes off again.
 
-Backend: `src/swarmshow/live_server.py` (lead). Front end: `viewer/live.html`, `viewer/live.js`.
+Backend: `src/swarmdesk/live_server.py` (lead). Front end: `viewer/live.html`, `viewer/live.js`.
 
 ## HTTP protocol (server on 127.0.0.1, default port 8770)
 

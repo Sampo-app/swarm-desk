@@ -79,7 +79,7 @@ def _keypoints(t: np.ndarray, p: np.ndarray, tol: float = 1e-3) -> list:
 
 
 def build_show(rec: Recording, limits: Limits, *, traj_hz: float = 4.0, light_hz: float = 10.0,
-               title: str = "swarm-show", use_reference: bool = True) -> dict:
+               title: str = "swarm-desk", use_reference: bool = True) -> dict:
     """The show.json content as a dict."""
     if rec.n_frames < 2:
         raise ValueError("recording has fewer than two frames")

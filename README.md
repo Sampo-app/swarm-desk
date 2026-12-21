@@ -1,4 +1,4 @@
-# swarm-show
+# swarm-desk
 
 A live drone light show where a language model writes the choreography while the
 swarm is in the air, and a deterministic layer keeps every drone safe.
@@ -17,7 +17,7 @@ Built for the drone swarms track of Robotics' First Exam (January 2027).
     uv run pytest
 
     # the studio: brief -> show, scrub it on a timeline, steer it by writing notes, fly it live
-    uv run swarmshow live
+    uv run swarmdesk live
 
 The studio opens at `/`. Give a brief and a length: the model drafts the show (revision A), and
 the whole show is flown in simulation so you can play and scrub it on a cue sheet with one block
@@ -32,31 +32,31 @@ Show mode, in the app or from the command line: one brief becomes a whole show. 
 a storyboard, every scene is written in parallel, each scene and transition is checked on the
 ground, and the show is fitted to the length you asked for.
 
-    uv run swarmshow design "a show about the ocean" --duration 120
-    uv run swarmshow run shows/designed/<title>.json --mode scripted --out out/ocean
-    uv run swarmshow render out/ocean.npz
+    uv run swarmdesk design "a show about the ocean" --duration 120
+    uv run swarmdesk run shows/designed/<title>.json --mode scripted --out out/ocean
+    uv run swarmdesk render out/ocean.npz
 
 Scenes arrive by one of four transitions: morph, burst, ripple, blackout.
 
 Recorded shows, for measurement and video:
 
     # preprogrammed show (no API key needed)
-    uv run swarmshow run shows/demo.json --mode scripted --out out/scripted
+    uv run swarmdesk run shows/demo.json --mode scripted --out out/scripted
 
     # live show: Claude writes each scene as the show runs
     export ANTHROPIC_API_KEY=...          # or put it in .env
-    uv run swarmshow run shows/demo.json --mode live --out out/live
+    uv run swarmdesk run shows/demo.json --mode live --out out/live
     # no API key? use the signed-in Claude Code CLI instead (adds about 1 s per request)
-    uv run swarmshow run shows/demo.json --mode live --backend claude-code --out out/live
+    uv run swarmdesk run shows/demo.json --mode live --backend claude-code --out out/live
 
     # the same scenes the live run produced, replayed as a preprogrammed show
-    uv run swarmshow run out/live.scenes.json --mode scripted --out out/live_replay
+    uv run swarmdesk run out/live.scenes.json --mode scripted --out out/live_replay
 
-    uv run swarmshow metrics out/live.npz --compare out/live_replay.npz
-    uv run swarmshow render out/live.npz            # mp4, audience camera
-    uv run swarmshow view out/live.npz              # interactive 3D viewer in the browser
+    uv run swarmdesk metrics out/live.npz --compare out/live_replay.npz
+    uv run swarmdesk render out/live.npz            # mp4, audience camera
+    uv run swarmdesk view out/live.npz              # interactive 3D viewer in the browser
 
-    uv run swarmshow skyc out/live.npz              # Skybrush compiled show file
+    uv run swarmdesk skyc out/live.npz              # Skybrush compiled show file
     # a show made in the studio: press Export beside the version (saves <title>-<letter>.skyc)
 
 Add wind and sensor error to any run: `--wind 4 1 0 --gust 1.5 --noise 0.05`. A preflight check
