@@ -388,6 +388,25 @@ class ShowEngine:
             job, self.inflight = self.inflight, None
             self._on_result(job["t_request"], t, result, job["carried"], formation, error)
 
+    def _drop_requests(self, reason: str) -> None:
+        """Landing ends the audience's turn: a request that has not flown by then is dropped, whether it was
+        still waiting, being drawn, or drawn and waiting to fly. Otherwise its picture would arrive after
+        touchdown and take the swarm back up on its own."""
+        dropped = self._waiting_prompts()
+        if self.inflight is not None:
+            dropped += self.inflight["carried"]
+            self.inflight = None  # its answer, when it comes, is no longer anybody's
+        if self.pending is not None and self.pending.queue_item is None and not self.committed:
+            dropped += self.pending.prompts
+            self.pending.event["preempted"], self.pending.event["error"] = True, reason
+            self.pending = None
+        self.retry_at = None
+        for p in dropped:
+            p["state"] = "dropped"
+        if dropped:
+            asked = ", ".join(f"'{p['text']}'" for p in dropped)
+            self.emit("dropped", f"{asked} not flown: {reason}")
+
     def _abandon_inflight(self, reason: str) -> None:
         for p in self.inflight["carried"]:
             p["state"] = "waiting"
@@ -625,6 +644,8 @@ class ShowEngine:
                 self.emit("prompt", p["text"])
 
         flying_home = self.state in ("landing", "tail") or (self.leaving and self.leave_for == "land")
+        if cfg.interactive and (flying_home or self.land_requested):
+            self._drop_requests("the swarm was told to land")
         if arrived and cfg.live and not flying_home and self._can_request(t):
             if cfg.preempt_on_prompt and not self.committed:
                 if self.pending is not None:

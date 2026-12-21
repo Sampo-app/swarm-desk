@@ -91,6 +91,46 @@ def test_prompt_takes_off_then_land_then_fly_again():
     assert {"prompt", "request", "scene", "landing"} <= kinds
 
 
+def test_a_request_claude_is_still_drawing_does_not_relaunch_the_swarm_after_landing():
+    chor = SlowChoreographer(think_s=0.4)
+    engine = make(chor)
+    engine.tick()
+    engine.submit_prompt("make a heart")
+    run_until(engine, lambda: engine.state == "hold")
+    engine.submit_prompt("now a star")
+    run_until(engine, lambda: engine.inflight is not None)  # the model is still drawing the star...
+    engine.request_land()  # ...when the swarm is told to land
+    run_until(engine, lambda: engine.state == "ground")
+    time.sleep(0.6)  # the star comes back after touchdown
+    for _ in range(600):
+        engine.tick()
+    assert engine.state == "ground" and not engine.airborne
+    assert engine.prompt_log[1]["state"] == "dropped" and engine.inflight is None and engine.pending is None
+    assert len(chor.calls) == 2  # and it was not asked for again
+
+    engine.submit_prompt("a moon")  # a request made on the ground still takes off
+    run_until(engine, lambda: engine.state == "hold")
+    assert engine.hold_scene.responds_to == "a moon"
+
+
+def test_a_request_drawn_but_not_yet_flown_does_not_relaunch_the_swarm_after_landing():
+    chor = SlowChoreographer(think_s=0.02)
+    engine = make(chor)
+    engine.tick()
+    engine.submit_prompt("make a heart")
+    run_until(engine, lambda: engine.state == "hold")
+    engine.submit_prompt("now a star")
+    run_until(engine, lambda: engine.pending is not None)  # drawn, waiting for its turn
+    engine.request_land()
+    run_until(engine, lambda: engine.state == "ground")
+    for _ in range(600):
+        engine.tick()
+        time.sleep(0.0005)
+    assert engine.state == "ground" and not engine.airborne
+    assert engine.prompt_log[1]["state"] == "dropped" and engine.inflight is None and engine.pending is None
+    assert len(chor.calls) == 2
+
+
 def test_second_prompt_replaces_the_request_in_flight():
     chor = SlowChoreographer(think_s=0.3)
     engine = make(chor)

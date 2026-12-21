@@ -66,7 +66,10 @@ flying; text has its name, flight time and clearance), "planner" (what the safet
 Queues a request. Returns {"ok": true}. Empty text returns 400.
 
 ### POST /api/land
-Lands the swarm. Returns {"ok": true}.
+Lands the swarm. Returns {"ok": true}. Landing also drops every request that has not flown yet
+(waiting, being drawn, or drawn and waiting its turn), and any that arrive while the swarm is on its
+way down: otherwise the picture would arrive after touchdown and take the swarm back up on its own.
+A request made once it is on the ground takes off as before.
 
 ### POST /api/auto        body {"on": true}
 Turns autonomous scene-writing on or off. Returns {"ok": true, "auto": true}.
