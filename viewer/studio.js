@@ -958,7 +958,7 @@ async function main() {
     el.title = [
       `Scene ${c.n}: ${c.name || ""}`,
       status === "dropped" && "Left out: no safe way to fly it",
-      c.changed && status !== "drafting" && "Changed in this version (orange dot)",
+      c.changed && status !== "drafting" && "Changed in this version (green dot)",
       c.picture,
       c.mood && `Mood: ${c.mood}`,
       flight !== null && `The drones take ${flight.toFixed(1)} s to move into place${c.style && c.style !== "morph" ? ` (${c.style})` : ""}`,

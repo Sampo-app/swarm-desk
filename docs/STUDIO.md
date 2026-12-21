@@ -14,21 +14,27 @@ can be opened again. "Fly it live" hands the version on screen to the real-time 
 
 ## How the page is meant to be read
 
-The page is laid out like a chat with the show beside it, and it is dark throughout: the sky is
-dark, and anything bright beside it is all the eye sees. Three columns, left to right: the list of
-shows, the conversation with the box to type in at the bottom, and the show itself (the sky, with
-the timeline of scenes under it). A blank show has no conversation and no sky yet: it is one
-question in the middle of the page ("What should the sky show?").
+The show is the stage, in the middle, and the page is dark throughout: the sky is dark, and
+anything bright beside it is all the eye sees. Three columns, left to right: the list of shows, the
+stage (the sky, with the timeline of scenes under it), and the direction (what was asked and what
+Claude changed, with the box to type in at the bottom). A blank show has no sky and no direction
+yet: it is one question ("What should the sky show?") over a field of dots, the fleet on the ground.
+
+The look is the studio's own, a night desk: cold blue-black, hairlines, square corners, IBM Plex
+Sans for words and IBM Plex Mono for figures (clock, times, gaps, version letters, who is
+speaking), one lime signal colour, and dots (drones) as the one motif (the mark, the field).
 
 Earlier builds are why the rules below exist. The first had two tabs (Design, Fly live), a
 drawing-office vocabulary (cue, Q3, Rev B, redline) and a second button to start the flight; people
 got lost. The second (a light "drawing sheet" around the sky) was liked but had too much on screen
-at once, and its white columns glared beside the dark sky.
+at once, and its white columns glared beside the dark sky. The third was dark and laid out like a
+chat, which was right, but it borrowed Claude's own colours, serif and rounded shapes wholesale and
+read as a copy of that app: similar in spirit was asked for, not the same skin.
 
 - **A new show never replaces an old one.** Each is kept, as its own file, until it is deleted.
 - **No modes to choose.** The page follows the swarm. On the ground it shows the simulated preview;
   in the air it shows the real-time flight. The server says which (see `/api/studio/version`).
-- **One button for the one big action.** Top right: "Fly it live" on the ground, "Land now" in the
+- **One button for the one big action.** Above the sky, on the right: "Fly it live" on the ground, "Land now" in the
   air. Its tooltip says what it does, or why it cannot yet.
 - **Plain words.** On screen it is *scene* and *version*, never cue, Q3, rev or redline. The JSON
   keeps its field names (`cues`, `rev`); only what people read changed, including the model's replies.
@@ -37,8 +43,9 @@ at once, and its white columns glared beside the dark sky.
   does) are in tooltips. The status line under the sky speaks only when there is something to do
   or something went wrong, and is otherwise empty.
 - **Colour means something.** Light text for what is simply there, brightest for where you are
-  (playhead, picked scene); clay for the thing to press next (send, fly) and for Claude at work;
-  red only for live; green and amber for the safety check.
+  (playhead, picked scene, open show, version on screen); lime for the thing to press next (send
+  once something is typed, fly) and for what Claude is doing or has changed; red only for live;
+  amber only for trouble (the safety check failed, an older version is open).
 
 Files: `viewer/studio.html` (markup and ALL styling, owned by the lead: the visual design is
 settled there), `viewer/studio.js` (behaviour), `src/swarmshow/studio.py` and `live_server.py` (lead).
@@ -168,15 +175,15 @@ While an audience request is in the air (`cue` null) it waits at `next_cue`'s t_
 ## Behaviour of the page (viewer/studio.js)
 
 The markup, ids, classes and templates in studio.html are the contract. Do not restyle. If a state
-has no styling yet, add the smallest rule that matches the existing language (warm dark neutrals,
-hairlines, one clay accent, serif for Claude's words and for titles) and say so.
+has no styling yet, add the smallest rule that matches the existing language (cold blue-black,
+hairlines, square corners, one lime accent, Plex Mono for figures) and say so.
 
 `body[data-blank]` picks what is on screen: `"true"` a blank show (`#welcome`), `"false"` a show
 (`#chat` and `#panel`), `"wait"` before the server has answered (`#boot`).
 
 Shows (`#shows`, the left column)
 - `#show-list`: one `.show` per entry of `shows`, title only; scenes, versions, date and brief are
-  in its tooltip. A clay dot pulses beside one Claude is working on. The open one has
+  in its tooltip. A lime dot pulses beside one Claude is working on. The open one has
   `aria-current="true"`. Clicking another posts /api/studio/open. The bin appears on hover and asks
   before posting /api/studio/delete.
 - `#new-show` posts /api/studio/new and puts the cursor in the brief. While a blank show is open the
@@ -188,16 +195,16 @@ Shows (`#shows`, the left column)
 - In the air the list and "New show" are disabled.
 
 A blank show (`#welcome`)
-- `#new`: the brief (`#brief`), the length (`#length`, 1/2/3 min) and the send button (`#draft`).
+- `#new`: the brief (`#brief`), the length (`#length`, 1/2/3 min) and the "Design the show" button (`#draft`).
   Enter sends, Shift+Enter starts a new line. `#ideas` fill the brief from `data-brief`.
 - `#welcome-status` says what went wrong (a failed design, the server unreachable), since the
   status line is not on screen here.
 
-The conversation (`#chat`)
-- `#show-title` above; `#thread`: the brief as the person's first message, then `chat` (director ->
-  a bubble on the right, labelled "Scene 3" when it was about one scene; claude -> serif text with
+The direction (`#chat`, the right column)
+- `#thread`: the brief as the person's first note, then `chat` (director -> a raised block labelled
+  "You", or "You · Scene 3" when it was about one scene; claude -> plain text labelled "Claude" with
   the list of changes; system -> small grey text). The server's "Drafted from the brief" line is
-  not shown: the brief bubble says it. Each version is a card that opens that version; the one on
+  not shown: the brief note says it. Each version is a card that opens that version; the one on
   screen says "on screen". While a job runs the last line says what Claude is doing and for how long.
 - `#markup`: the box to type in. `#scope` inside it says what a message acts on ("Whole show",
   "Scene 3 · Comet" with a cross to go back to the whole show, or "Audience request" in the air).
@@ -206,7 +213,7 @@ The conversation (`#chat`)
   screen is not the newest.
 
 The show (`#panel`)
-- Head: version stepper `#rev` (letter, arrows hidden while there is one version, "2 of 3", amber
+- Head: the show's title (`#show-title`), version stepper `#rev` (letter, arrows hidden while there is one version, "2 of 3", amber
   when it is not the newest; locked while a job runs and while flying), `#export`, and `#go`, the
   one button: "Fly it live" on the ground, "Land now" then "Landing" in the air.
 - three.js sky in `#gl` ((x, y, z) -> (x, z, -y), points of light with a core and halo, ground
@@ -234,8 +241,9 @@ On the ground (preview)
   left out. A dashed `.cue.land` block for the landing.
 - Each scene's canvas shows its real picture: the preview frame a little into its hold, as the
   audience sees it, framed on the lit drones. Until the preview exists it shows a moving stripe
-  (`data-picture="pending"`).
-- `data-changed="true"` on scenes this version added, redrew, moved, retimed or restyled: a clay dot.
+  (`data-picture="pending"`). Before the storyboard is
+  written the track is empty and shows one long stripe (`#track:empty`).
+- `data-changed="true"` on scenes this version added, redrew, moved, retimed or restyled: a lime dot.
 - Drag anywhere on the timeline (pictures, ruler, safety trace) to move through the show. A press
   on a scene that does not move is a click: it selects the scene (bright outline), seeks to its
   picture, and aims the box in the conversation at it; clicking it again, or the cross, clears it.
