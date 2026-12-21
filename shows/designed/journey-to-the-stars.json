@@ -1,0 +1,404 @@
+{
+  "title": "Journey to the Stars",
+  "brief": "a journey into space",
+  "duration_s": 120.0,
+  "prompts": [],
+  "scenes": [
+    {
+      "name": "Launch Pad Earth",
+      "caption": "Our journey begins at home: planet Earth",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "disc",
+          "weight": 82.0,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 50.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#1a5cff",
+          "color2": "#22c55e",
+          "gradient": "radial"
+        },
+        {
+          "kind": "ring",
+          "weight": 18.0,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 64.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#e8f4ff",
+          "color2": "",
+          "gradient": "none"
+        }
+      ],
+      "motion": {
+        "kind": "spin",
+        "period_s": 48.0,
+        "amplitude": 0.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 3.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "morph",
+      "hold_s": 5.3
+    },
+    {
+      "name": "Rocket Liftoff",
+      "caption": "Ignition... and liftoff!",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "polygon",
+          "weight": 4.0,
+          "center": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "size": 50.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.12,
+              0.75
+            ],
+            [
+              0.2,
+              0.4
+            ],
+            [
+              0.2,
+              -1.0
+            ],
+            [
+              -0.2,
+              -1.0
+            ],
+            [
+              -0.2,
+              0.4
+            ],
+            [
+              -0.12,
+              0.75
+            ]
+          ],
+          "text": "",
+          "color": "#ffffff",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "polygon",
+          "weight": 1.0,
+          "center": [
+            -8.0,
+            0.0,
+            -11.0
+          ],
+          "size": 12.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -0.6
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.2,
+              0.2
+            ]
+          ],
+          "text": "",
+          "color": "#c0c8d8",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "polygon",
+          "weight": 1.0,
+          "center": [
+            8.0,
+            0.0,
+            -11.0
+          ],
+          "size": 12.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              -0.6
+            ],
+            [
+              1.0,
+              -1.0
+            ],
+            [
+              0.2,
+              0.2
+            ]
+          ],
+          "text": "",
+          "color": "#c0c8d8",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "polygon",
+          "weight": 4.0,
+          "center": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "size": 20.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [
+            [
+              -0.5,
+              1.0
+            ],
+            [
+              0.5,
+              1.0
+            ],
+            [
+              0.3,
+              0.0
+            ],
+            [
+              0.15,
+              -0.6
+            ],
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              -0.15,
+              -0.6
+            ],
+            [
+              -0.3,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#ffd21a",
+          "color2": "#ff5a00",
+          "gradient": "vertical"
+        }
+      ],
+      "motion": {
+        "kind": "bob",
+        "period_s": 10.0,
+        "amplitude": 2.5
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 0.8
+      },
+      "transition_s": 12.0,
+      "transition_style": "morph",
+      "hold_s": 5.3
+    },
+    {
+      "name": "Ringed Planet",
+      "caption": "A golden giant wrapped in violet rings",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "disc",
+          "weight": 250.0,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#ffc21a",
+          "color2": "#e07b00",
+          "gradient": "radial"
+        },
+        {
+          "kind": "ring",
+          "weight": 215.0,
+          "center": [
+            0.0,
+            -4.0,
+            0.0
+          ],
+          "size": 120.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 75.0,
+          "roll_deg": 15.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#9b4dff",
+          "color2": "#d9a6ff",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "disc",
+          "weight": 35.0,
+          "center": [
+            -45.0,
+            0.0,
+            32.0
+          ],
+          "size": 12.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#b0b0b8",
+          "color2": "",
+          "gradient": "none"
+        }
+      ],
+      "motion": {
+        "kind": "sway",
+        "period_s": 14.0,
+        "amplitude": 4.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 3.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "blackout",
+      "hold_s": 6.2
+    },
+    {
+      "name": "Galaxy Finale",
+      "caption": "Beyond the planets, a galaxy of a hundred billion stars",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "spiral",
+          "weight": 3.0,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 76.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#ff00cc",
+          "color2": "#00e5ff",
+          "gradient": "radial"
+        },
+        {
+          "kind": "spiral",
+          "weight": 3.0,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 76.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 180.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#ff00cc",
+          "color2": "#00e5ff",
+          "gradient": "radial"
+        },
+        {
+          "kind": "disc",
+          "weight": 1.2,
+          "center": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "size": 14.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#ffffff",
+          "color2": "#ffd6f5",
+          "gradient": "radial"
+        }
+      ],
+      "motion": {
+        "kind": "spin",
+        "period_s": 50.0,
+        "amplitude": 0.0
+      },
+      "light_fx": {
+        "kind": "beat_pulse",
+        "period_s": 2.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "burst",
+      "hold_s": 8.0
+    }
+  ]
+}

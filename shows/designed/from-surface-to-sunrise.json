@@ -1,0 +1,1032 @@
+{
+  "title": "From Surface to Sunrise",
+  "brief": "a show about the ocean, from calm surface down to the deep and back up to a sunrise",
+  "duration_s": 162.8,
+  "prompts": [],
+  "scenes": [
+    {
+      "name": "Calm Surface",
+      "caption": "It begins at the surface, calm and endless",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "size": 140.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              -0.75,
+              0.06
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              -0.25,
+              -0.06
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.06
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.75,
+              -0.06
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#a8f0e8",
+          "color2": "#40d0c8",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            0.0,
+            4.0,
+            -15.0
+          ],
+          "size": 140.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              -0.75,
+              -0.06
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              -0.25,
+              0.06
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              -0.06
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.75,
+              0.06
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#20b2aa",
+          "color2": "#7fe5dc",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            0.0,
+            8.0,
+            -25.0
+          ],
+          "size": 140.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              -0.75,
+              0.06
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              -0.25,
+              -0.06
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.06
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.75,
+              -0.06
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#0e7c7b",
+          "color2": "#20b2aa",
+          "gradient": "horizontal"
+        }
+      ],
+      "motion": {
+        "kind": "wave",
+        "period_s": 10.0,
+        "amplitude": 3.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 4.0
+      },
+      "transition_s": 14.0,
+      "transition_style": "morph",
+      "hold_s": 10.0
+    },
+    {
+      "name": "Breaking Wave",
+      "caption": "The swell rises\u2026 and breaks",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "polyline",
+          "weight": 3.0,
+          "center": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "size": 110.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              -0.55
+            ],
+            [
+              -0.6,
+              -0.46
+            ],
+            [
+              -0.25,
+              -0.25
+            ],
+            [
+              0.05,
+              0.1
+            ],
+            [
+              0.28,
+              0.42
+            ],
+            [
+              0.5,
+              0.55
+            ],
+            [
+              0.68,
+              0.47
+            ],
+            [
+              0.74,
+              0.28
+            ],
+            [
+              0.64,
+              0.13
+            ],
+            [
+              0.52,
+              0.18
+            ]
+          ],
+          "text": "",
+          "color": "#0a2a8a",
+          "color2": "#e8f8ff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 2.0,
+          "center": [
+            0.0,
+            2.0,
+            5.0
+          ],
+          "size": 110.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -0.9,
+              -0.55
+            ],
+            [
+              -0.5,
+              -0.42
+            ],
+            [
+              -0.15,
+              -0.2
+            ],
+            [
+              0.12,
+              0.12
+            ],
+            [
+              0.32,
+              0.38
+            ],
+            [
+              0.48,
+              0.46
+            ]
+          ],
+          "text": "",
+          "color": "#0b3fb0",
+          "color2": "#5fc8e8",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "line",
+          "weight": 2.0,
+          "center": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "size": 110.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#08308f",
+          "color2": "#1a9fb0",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "ring",
+          "weight": 1.0,
+          "center": [
+            36.0,
+            -2.0,
+            30.0
+          ],
+          "size": 14.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#ffffff",
+          "color2": "",
+          "gradient": "none"
+        }
+      ],
+      "motion": {
+        "kind": "sway",
+        "period_s": 10.0,
+        "amplitude": 3.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 2.0
+      },
+      "transition_s": 10.0,
+      "transition_style": "ripple",
+      "hold_s": 8.0
+    },
+    {
+      "name": "Into the Deep",
+      "caption": "Down into the deep, where the whales sing",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "polygon",
+          "weight": 7.0,
+          "center": [
+            -4.0,
+            0.0,
+            -5.0
+          ],
+          "size": 70.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [
+            [
+              1.0,
+              0.05
+            ],
+            [
+              0.9,
+              0.3
+            ],
+            [
+              0.6,
+              0.4
+            ],
+            [
+              0.2,
+              0.38
+            ],
+            [
+              -0.2,
+              0.28
+            ],
+            [
+              -0.55,
+              0.12
+            ],
+            [
+              -0.8,
+              0.05
+            ],
+            [
+              -0.95,
+              0.35
+            ],
+            [
+              -1.0,
+              0.3
+            ],
+            [
+              -0.9,
+              0.0
+            ],
+            [
+              -1.0,
+              -0.3
+            ],
+            [
+              -0.95,
+              -0.35
+            ],
+            [
+              -0.8,
+              -0.05
+            ],
+            [
+              -0.55,
+              -0.1
+            ],
+            [
+              -0.2,
+              -0.2
+            ],
+            [
+              0.2,
+              -0.3
+            ],
+            [
+              0.6,
+              -0.32
+            ],
+            [
+              0.9,
+              -0.2
+            ]
+          ],
+          "text": "",
+          "color": "#1a2a7a",
+          "color2": "#4b1d8f",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "ring",
+          "weight": 1.0,
+          "center": [
+            26.0,
+            0.0,
+            20.0
+          ],
+          "size": 8.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#33e6ff",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "ring",
+          "weight": 1.0,
+          "center": [
+            20.0,
+            0.0,
+            31.0
+          ],
+          "size": 7.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#33e6ff",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "ring",
+          "weight": 0.8,
+          "center": [
+            27.0,
+            0.0,
+            41.0
+          ],
+          "size": 6.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#7ff3ff",
+          "color2": "",
+          "gradient": "none"
+        }
+      ],
+      "motion": {
+        "kind": "bob",
+        "period_s": 10.0,
+        "amplitude": 2.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 4.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "blackout",
+      "hold_s": 10.0
+    },
+    {
+      "name": "Bioluminescence",
+      "caption": "In the dark, the ocean makes its own light",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "polygon",
+          "weight": 3.0,
+          "center": [
+            0.0,
+            0.0,
+            16.0
+          ],
+          "size": 50.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [
+            [
+              -1.0,
+              -0.4
+            ],
+            [
+              -0.95,
+              0.0
+            ],
+            [
+              -0.8,
+              0.35
+            ],
+            [
+              -0.55,
+              0.62
+            ],
+            [
+              -0.25,
+              0.76
+            ],
+            [
+              0.0,
+              0.8
+            ],
+            [
+              0.25,
+              0.76
+            ],
+            [
+              0.55,
+              0.62
+            ],
+            [
+              0.8,
+              0.35
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              1.0,
+              -0.4
+            ],
+            [
+              0.6,
+              -0.3
+            ],
+            [
+              0.2,
+              -0.4
+            ],
+            [
+              -0.2,
+              -0.4
+            ],
+            [
+              -0.6,
+              -0.3
+            ]
+          ],
+          "text": "",
+          "color": "#b040ff",
+          "color2": "#40f0ff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            -20.0,
+            0.0,
+            -14.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              -0.15,
+              0.5
+            ],
+            [
+              0.1,
+              0.0
+            ],
+            [
+              -0.15,
+              -0.5
+            ],
+            [
+              0.05,
+              -1.0
+            ]
+          ],
+          "text": "",
+          "color": "#8a5cff",
+          "color2": "#30ffff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            -12.0,
+            0.0,
+            -14.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.15,
+              0.5
+            ],
+            [
+              -0.1,
+              0.0
+            ],
+            [
+              0.15,
+              -0.5
+            ],
+            [
+              -0.05,
+              -1.0
+            ]
+          ],
+          "text": "",
+          "color": "#8a5cff",
+          "color2": "#30ffff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            -4.0,
+            0.0,
+            -14.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              -0.15,
+              0.5
+            ],
+            [
+              0.1,
+              0.0
+            ],
+            [
+              -0.15,
+              -0.5
+            ],
+            [
+              0.05,
+              -1.0
+            ]
+          ],
+          "text": "",
+          "color": "#8a5cff",
+          "color2": "#30ffff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            4.0,
+            0.0,
+            -14.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.15,
+              0.5
+            ],
+            [
+              -0.1,
+              0.0
+            ],
+            [
+              0.15,
+              -0.5
+            ],
+            [
+              -0.05,
+              -1.0
+            ]
+          ],
+          "text": "",
+          "color": "#8a5cff",
+          "color2": "#30ffff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            12.0,
+            0.0,
+            -14.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              -0.15,
+              0.5
+            ],
+            [
+              0.1,
+              0.0
+            ],
+            [
+              -0.15,
+              -0.5
+            ],
+            [
+              0.05,
+              -1.0
+            ]
+          ],
+          "text": "",
+          "color": "#8a5cff",
+          "color2": "#30ffff",
+          "gradient": "vertical"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.0,
+          "center": [
+            20.0,
+            0.0,
+            -14.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.15,
+              0.5
+            ],
+            [
+              -0.1,
+              0.0
+            ],
+            [
+              0.15,
+              -0.5
+            ],
+            [
+              -0.05,
+              -1.0
+            ]
+          ],
+          "text": "",
+          "color": "#8a5cff",
+          "color2": "#30ffff",
+          "gradient": "vertical"
+        }
+      ],
+      "motion": {
+        "kind": "pulse",
+        "period_s": 10.0,
+        "amplitude": 0.08
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 3.0
+      },
+      "transition_s": 10.0,
+      "transition_style": "morph",
+      "hold_s": 10.0
+    },
+    {
+      "name": "Sunrise",
+      "caption": "From the deep, back to the light: a new day rises",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "disc",
+          "weight": 5.0,
+          "center": [
+            0.0,
+            2.0,
+            8.0
+          ],
+          "size": 50.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#ffd23f",
+          "color2": "#ff7a1a",
+          "gradient": "radial"
+        },
+        {
+          "kind": "star",
+          "weight": 2.3,
+          "center": [
+            0.0,
+            6.0,
+            8.0
+          ],
+          "size": 82.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#ff9a3c",
+          "color2": "#ff5d8f",
+          "gradient": "radial"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.3,
+          "center": [
+            0.0,
+            -4.0,
+            -34.0
+          ],
+          "size": 140.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              -0.75,
+              0.08
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              -0.25,
+              -0.08
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.08
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.75,
+              -0.08
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#ff6f91",
+          "color2": "#1e6bd6",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "polyline",
+          "weight": 1.3,
+          "center": [
+            0.0,
+            -4.0,
+            -44.0
+          ],
+          "size": 140.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -1.0,
+              0.0
+            ],
+            [
+              -0.75,
+              -0.08
+            ],
+            [
+              -0.5,
+              0.0
+            ],
+            [
+              -0.25,
+              0.08
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              -0.08
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              0.75,
+              0.08
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#1e6bd6",
+          "color2": "#0a2f80",
+          "gradient": "horizontal"
+        }
+      ],
+      "motion": {
+        "kind": "bob",
+        "period_s": 10.0,
+        "amplitude": 2.0
+      },
+      "light_fx": {
+        "kind": "chase",
+        "period_s": 5.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "burst",
+      "hold_s": 12.0
+    }
+  ]
+}

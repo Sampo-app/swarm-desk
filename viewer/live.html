@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swarm-show live</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #030308; --panel: #0a0a14; --line: #22223a; --text: #e8e8f0; --dim: #8a8aa6;
+    --accent: #7fb0ff; --amber: #ffcf5a; --red: #ff6b6b; --green: #6be38f; --cyan: #5ad7ff; --violet: #b99bff;
+    --side-w: 360px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; overflow: hidden; }
+  button, input, select { font: inherit; color: inherit; }
+  .mono { font-family: ui-monospace, Menlo, monospace; }
+
+  /* Layout: sky view top-left, storyboard strip (show mode only) and prompt console under it,
+     status + log on the right. */
+  #app { display: grid; height: 100vh; grid-template-columns: minmax(0, 1fr) var(--side-w);
+    grid-template-rows: minmax(0, 1fr) auto auto; }
+  #stage { grid-column: 1; grid-row: 1; position: relative; min-height: 0; overflow: hidden; }
+  #canvas-wrap { position: absolute; inset: 0; }
+  #canvas-wrap canvas { display: block; }
+  #stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 2px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s; }
+  #stage.thinking::after { border-color: rgba(255, 207, 90, 0.55); box-shadow: inset 0 0 40px rgba(255, 207, 90, 0.18); }
+  #stage.disconnected::after { border-color: rgba(255, 107, 107, 0.6); }
+
+  .hud { position: absolute; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #scene-box { top: 14px; left: 16px; max-width: 46%; }
+  #brand { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+  #brand .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+    margin-right: 6px; vertical-align: 0; animation: blink 1.6s infinite; }
+  #scene-name { font-size: 24px; font-weight: 650; margin-top: 4px; }
+  #scene-caption { font-size: 15px; opacity: 0.85; margin-top: 2px; }
+  #scene-for { font-size: 13px; color: var(--dim); margin-top: 4px; }
+
+  /* "Model is thinking" banner: top centre of the sky, impossible to miss. */
+  #center-top { top: 14px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column;
+    align-items: center; gap: 6px; max-width: 46%; }
+  #thinking { display: none; background: rgba(40, 30, 5, 0.88); border: 1px solid var(--amber); color: var(--amber);
+    border-radius: 10px; padding: 8px 16px 10px; text-align: center; min-width: 260px; text-shadow: none;
+    box-shadow: 0 0 24px rgba(255, 207, 90, 0.25); }
+  #thinking .head { font-size: 17px; font-weight: 650; white-space: nowrap; }
+  #thinking .head::before { content: "\25CF  "; animation: blink 1s infinite; }
+  #thinking-req { font-size: 13px; color: #f3e2b0; margin-top: 2px; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; max-width: 420px; }
+  #thinking .bar { position: relative; height: 3px; margin-top: 8px; background: rgba(255, 207, 90, 0.2);
+    border-radius: 2px; overflow: hidden; }
+  #thinking .bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; background: var(--amber);
+    animation: sweep 1.2s ease-in-out infinite; }
+  #waiting { display: none; background: rgba(15, 15, 30, 0.85); border: 1px solid var(--line); border-radius: 8px;
+    padding: 5px 10px; font-size: 13px; text-shadow: none; max-width: 100%; }
+  #waiting .label { color: var(--dim); margin-right: 4px; }
+  #waiting .q { display: inline-block; background: #1d1d30; border-radius: 4px; padding: 1px 6px; margin: 2px; }
+  #disconnected { display: none; background: rgba(60, 0, 0, 0.9); border: 1px solid var(--red); color: #ffd0d0;
+    border-radius: 8px; padding: 6px 14px; font-weight: 600; text-shadow: none; }
+
+  /* Safety-layer toasts: newest planner / refused entries float over the sky for a few seconds. */
+  #toasts { bottom: 12px; left: 16px; right: 360px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .toast { max-width: 100%; padding: 6px 10px; border-radius: 6px; font-size: 14px; text-shadow: none;
+    background: rgba(40, 28, 0, 0.9); border-left: 4px solid var(--amber); animation: fadein 0.25s; }
+  .toast.refused, .toast.error { background: rgba(50, 0, 0, 0.9); border-left-color: var(--red); }
+  .toast b { margin-right: 6px; }
+  .toast.planner b { color: var(--amber); }
+  .toast.refused b, .toast.error b { color: var(--red); }
+
+  #error { top: 60px; left: 16px; right: 16px; color: #ff8080; white-space: pre-wrap; display: none;
+    background: rgba(40, 0, 0, 0.85); padding: 8px; border-radius: 6px; pointer-events: auto; text-shadow: none; }
+
+  /* Prompt console under the sky. */
+  #console { grid-column: 1; grid-row: 3; min-width: 0; background: var(--panel); border-top: 1px solid var(--line);
+    padding: 10px 14px 8px; display: flex; flex-direction: column; gap: 8px; }
+  #prompt-row { display: flex; gap: 8px; align-items: stretch; }
+  #prompt-input { flex: 1; min-width: 0; background: #12121f; border: 1px solid #3a3a55; border-radius: 6px;
+    padding: 9px 12px; font-size: 16px; outline: none; }
+  #prompt-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(127, 176, 255, 0.2); }
+  .btn { background: #1d1d30; border: 1px solid #3a3a55; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+    white-space: nowrap; }
+  .btn:hover { border-color: #5a5a80; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  #send { background: #23407a; border-color: #3d63b0; font-weight: 600; padding: 6px 18px; }
+  #land { background: #4a1820; border-color: #8a3040; font-weight: 600; }
+  #auto { min-width: 92px; }
+  #auto.on { background: #1d4a2c; border-color: #3a8a55; color: #c8ffd8; }
+  #auto .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #555; margin-right: 6px; }
+  #auto.on .sw { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  #examples { display: flex; gap: 6px; min-width: 0; overflow: hidden; align-items: center; }
+  #examples .label { color: var(--dim); font-size: 12px; margin-right: 2px; white-space: nowrap; }
+  #mode-hint { font-size: 12px; color: var(--amber); white-space: nowrap; margin-right: 4px; display: none; }
+
+  /* Mode switch: "one picture" (single request) or "whole show" (a brief). */
+  #mode { display: flex; border: 1px solid #3a3a55; border-radius: 6px; overflow: hidden; flex: none; }
+  #mode button { background: #12121f; border: 0; padding: 6px 10px; cursor: pointer; color: var(--dim); white-space: nowrap; }
+  #mode button + button { border-left: 1px solid #3a3a55; }
+  #mode button.on { background: #23407a; color: #fff; font-weight: 600; }
+  #app.mode-show #mode button.on { background: #5a2a70; }
+  #show-length { display: none; background: #12121f; border: 1px solid #3a3a55; border-radius: 6px; padding: 0 6px; }
+  #app.mode-show #show-length { display: block; }
+  #app.mode-show #prompt-input:focus { border-color: #c48bff; box-shadow: 0 0 0 2px rgba(196, 139, 255, 0.2); }
+  #app.mode-show #send { background: #5a2a70; border-color: #8a4aa8; }
+
+  /* Storyboard strip: under the sky, only while a show exists. One card per scene, in order. */
+  #storyboard { grid-column: 1; grid-row: 2; min-width: 0; background: #08080f; border-top: 1px solid var(--line);
+    padding: 8px 14px 10px; display: none; }
+  #storyboard.visible { display: block; }
+  #sb-head { display: flex; align-items: center; gap: 10px; min-width: 0; height: 26px; }
+  #sb-kicker { font-size: 11px; letter-spacing: 0.14em; color: #c48bff; font-weight: 700; flex: none; }
+  #sb-title { font-size: 16px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+  #sb-title.brief { font-weight: 400; font-style: italic; color: var(--dim); }
+  .pill { font: 700 11px/18px ui-monospace, Menlo, monospace; letter-spacing: 0.04em; padding: 0 8px; border-radius: 9px;
+    white-space: nowrap; flex: none; }
+  #sb-status.outlining, #sb-status.designing { background: rgba(255, 207, 90, 0.16); color: var(--amber); }
+  #sb-status.checking { background: rgba(90, 215, 255, 0.16); color: var(--cyan); }
+  #sb-status.flying { background: rgba(196, 139, 255, 0.2); color: #e0c4ff; }
+  #sb-status.finished { background: rgba(107, 227, 143, 0.16); color: var(--green); }
+  #sb-status.failed { background: rgba(255, 107, 107, 0.2); color: var(--red); }
+  #sb-status.busy::before { content: "\25CF  "; animation: blink 1s infinite; }
+  #sb-detail { font-size: 13px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 0; }
+  #sb-detail b { color: var(--text); font-weight: 600; }
+  #sb-detail .over { color: var(--amber); }
+  #sb-detail.failed { color: #ffb0b0; white-space: normal; }
+  #sb-head .btn { padding: 2px 10px; font-size: 13px; flex: none; }
+  #sb-cancel { border-color: #8a3040; }
+  #sb-retry { background: #5a2a70; border-color: #8a4aa8; font-weight: 600; }
+  #sb-close { padding: 2px 8px !important; color: var(--dim); }
+  #sb-progress { position: relative; height: 3px; margin: 6px 0 8px; background: #1a1a2c; border-radius: 2px; overflow: hidden; }
+  #sb-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #c48bff; transition: width 0.6s; }
+  #sb-progress.indeterminate #sb-fill { width: 30% !important; animation: sweep 1.4s ease-in-out infinite; transition: none; }
+  #sb-progress.checking #sb-fill { background: var(--cyan); }
+  #sb-progress.designing #sb-fill, #sb-progress.outlining #sb-fill { background: var(--amber); }
+  #sb-cards { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; padding-bottom: 2px;
+    scrollbar-width: thin; scrollbar-color: #2c2c48 transparent; }
+  .card { position: relative; flex: 0 0 220px; height: 118px; background: #10101c; border: 1px solid #23233a; border-radius: 8px;
+    padding: 7px 9px; font-size: 12px; overflow: hidden; display: flex; flex-direction: column; gap: 2px;
+    transition: border-color 0.3s, background 0.3s, opacity 0.3s; }
+  .card .top { display: flex; align-items: center; gap: 6px; }
+  .card .no { font: 700 11px ui-monospace, Menlo, monospace; color: var(--dim); flex: none; }
+  .card .name { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+  .card .st { font: 700 9.5px/15px ui-monospace, Menlo, monospace; padding: 0 6px; border-radius: 8px; flex: none;
+    text-transform: uppercase; letter-spacing: 0.04em; background: #1d1d30; color: var(--dim); }
+  .card .pic { color: #d4d4e4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .mood, .card .arr, .card .stats { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .mood { font-style: italic; }
+  .card .stats { font: 11px ui-monospace, Menlo, monospace; color: #b8b8cc; letter-spacing: -0.02em; }
+  .card .stats .bad { color: var(--red); }
+  .card .notes { color: #ffe9b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .notes::before { content: "\26A0  "; color: var(--amber); }
+  .card.s-outline { border-style: dashed; }
+  .card.s-outline .pic, .card.s-outline .mood { opacity: 0.6; }
+  .card.s-designing { border-color: var(--amber); box-shadow: 0 0 14px rgba(255, 207, 90, 0.2); }
+  .card.s-designing .st { background: rgba(255, 207, 90, 0.2); color: var(--amber); animation: blink 1s infinite; }
+  .card.s-designing::after, .card.ghost::after, #storyboard.checking .card.s-ready::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 40%; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 207, 90, 0.10), transparent); animation: scan 1.6s linear infinite; }
+  #storyboard.checking .card.s-ready::after { background: linear-gradient(90deg, transparent, rgba(90, 215, 255, 0.14), transparent); }
+  .card.s-ready .st { background: rgba(107, 227, 143, 0.16); color: var(--green); }
+  .card.s-flying { border-color: #c48bff; background: #1a1330; box-shadow: 0 0 18px rgba(196, 139, 255, 0.35); }
+  .card.s-flying .st { background: #c48bff; color: #14081f; }
+  .card.s-flown { opacity: 0.55; }
+  .card.s-flown .st { color: var(--green); }
+  .card.s-dropped { opacity: 0.6; border-color: rgba(255, 107, 107, 0.4); }
+  .card.s-dropped .name { text-decoration: line-through; color: var(--dim); }
+  .card.s-dropped .st { background: rgba(255, 107, 107, 0.18); color: var(--red); }
+  .card.s-dropped .notes { color: #ffb0b0; }
+  .card.s-stopped { border-color: rgba(255, 107, 107, 0.5); }
+  .card.s-stopped .st { background: rgba(255, 107, 107, 0.18); color: var(--red); }
+  .card.changed { animation: pop 0.6s; }
+  .card.ghost { border-style: dashed; }
+  .card.ghost .bar { height: 9px; border-radius: 4px; background: #1a1a2c; margin-top: 6px; }
+  .k-show .kind { color: #c48bff; }
+  .k-show .text { color: #e6d4ff; }
+  .chip { background: #151528; border: 1px solid #2c2c48; border-radius: 14px; padding: 2px 10px; font-size: 13px;
+    cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--accent); }
+  /* View tools: small, bottom right of the sky. */
+  #view-tools { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 10px; align-items: center;
+    font-size: 12px; color: var(--dim); background: rgba(10, 10, 20, 0.6); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 8px; }
+  #view-tools label { white-space: nowrap; user-select: none; cursor: pointer; }
+  #view-tools input { vertical-align: -2px; margin: 0 3px 0 0; }
+  #view-tools .btn { padding: 2px 8px; font-size: 12px; color: var(--text); }
+
+  /* Right column: status, then the log. */
+  #side { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; min-height: 0;
+    background: var(--panel); border-left: 1px solid var(--line); }
+  #status { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid;
+    grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  #status .k { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  #status .v { font: 600 18px/1.2 ui-monospace, Menlo, monospace; }
+  #state.ground { color: var(--dim); }
+  #state.transition { color: var(--cyan); }
+  #state.hold { color: var(--green); }
+  #state.landing { color: var(--amber); }
+  #minsep.bad { color: var(--red); }
+  #minsep.bad::after { content: " LOW"; font-size: 12px; }
+  #meta-line { grid-column: 1 / span 2; font-size: 12px; color: var(--dim); }
+  #log-head { padding: 8px 14px; font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  #log { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 8px 10px; }
+  .entry { display: grid; grid-template-columns: 46px 64px 1fr; gap: 6px; padding: 4px 6px; border-radius: 4px;
+    font-size: 13px; margin-bottom: 2px; border-left: 3px solid transparent; }
+  .entry .t { color: var(--dim); font: 11px/18px ui-monospace, Menlo, monospace; }
+  .entry .kind { font: 700 10px/18px ui-monospace, Menlo, monospace; letter-spacing: 0.04em; }
+  .entry .text { word-break: break-word; }
+  .k-prompt .kind { color: var(--accent); }
+  .k-prompt .text { color: #fff; font-weight: 600; }
+  .k-request .kind { color: var(--violet); }
+  .k-request .text { color: #cfc4ee; }
+  .k-scene .kind { color: var(--green); }
+  .k-scene { background: rgba(107, 227, 143, 0.06); }
+  .k-planner { background: rgba(255, 207, 90, 0.11); border-left-color: var(--amber); }
+  .k-planner .kind { color: var(--amber); }
+  .k-planner .text { color: #ffe9b0; }
+  .k-refused { background: rgba(255, 107, 107, 0.14); border-left-color: var(--red); }
+  .k-refused .kind { color: var(--red); }
+  .k-refused .text { color: #ffd0d0; font-weight: 600; }
+  .k-dropped .kind, .k-dropped .text { color: var(--dim); }
+  .k-dropped .text { text-decoration: line-through; text-decoration-color: rgba(138, 138, 166, 0.6); }
+  .k-landing .kind { color: var(--cyan); }
+  .k-error { background: rgba(255, 107, 107, 0.1); }
+  .k-error .kind, .k-error .text { color: var(--red); }
+  .entry.fresh { animation: flash 1.2s; }
+  #log-empty { color: var(--dim); font-size: 13px; padding: 10px 6px; }
+
+  @keyframes blink { 50% { opacity: 0.2; } }
+  @keyframes sweep { 0% { left: -30%; } 100% { left: 100%; } }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes flash { from { filter: brightness(1.8); } to { filter: none; } }
+  @keyframes scan { 0% { left: -40%; } 100% { left: 100%; } }
+  @keyframes pop { 0% { transform: scale(0.96); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
+
+  @media (max-width: 1100px) { :root { --side-w: 300px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="canvas-wrap"></div>
+    <div id="scene-box" class="hud">
+      <div id="brand"><span class="live-dot"></span>swarm-show live</div>
+      <div id="scene-name">Connecting&hellip;</div>
+      <div id="scene-caption"></div>
+      <div id="scene-for"></div>
+    </div>
+    <div id="center-top" class="hud">
+      <div id="disconnected">Disconnected from the show server, retrying&hellip;</div>
+      <div id="thinking">
+        <div class="head">Model is thinking &middot; <span id="thinking-s" class="mono">0.0</span> s</div>
+        <div id="thinking-req"></div>
+        <div class="bar"></div>
+      </div>
+      <div id="waiting"><span class="label">Queued:</span><span id="waiting-list"></span></div>
+    </div>
+    <div id="view-tools">
+      <button id="audience-view" class="btn" type="button" title="Back to the audience's seat">Audience view</button>
+      <label><input id="show-fence" type="checkbox" checked>Fence</label>
+      <label><input id="show-grid" type="checkbox" checked>Grid</label>
+      <label title="Draw unlit drones faintly"><input id="show-dark" type="checkbox" checked>Dark drones</label>
+    </div>
+    <div id="toasts" class="hud"></div>
+    <div id="error" class="hud"></div>
+  </div>
+
+  <section id="storyboard" aria-label="Show storyboard">
+    <div id="sb-head">
+      <span id="sb-kicker">SHOW</span>
+      <span id="sb-title"></span>
+      <span id="sb-status" class="pill"></span>
+      <span id="sb-detail"></span>
+      <button id="sb-retry" class="btn" type="button" title="Design the same show again">Try again</button>
+      <button id="sb-cancel" class="btn" type="button" title="Stop designing, or drop the scenes that have not flown yet">Cancel show</button>
+      <button id="sb-close" class="btn" type="button" title="Hide the storyboard">&times;</button>
+    </div>
+    <div id="sb-progress"><div id="sb-fill"></div></div>
+    <div id="sb-cards"></div>
+  </section>
+
+  <div id="console">
+    <form id="prompt-row" autocomplete="off">
+      <div id="mode" role="group" aria-label="What the text box does">
+        <button id="mode-single" type="button" class="on" title="One request: one picture, flown as soon as it is ready">One picture</button>
+        <button id="mode-show" type="button" title="A brief: the model designs a whole show with several scenes">Whole show</button>
+      </div>
+      <input id="prompt-input" type="text" maxlength="500" placeholder="Ask the swarm for something, e.g. &quot;make a giant heart&quot;  (Enter sends, / focuses)">
+      <select id="show-length" title="How long the show should be">
+        <option value="60">1 min</option><option value="120" selected>2 min</option><option value="180">3 min</option>
+      </select>
+      <button id="send" class="btn" type="submit">Send</button>
+      <button id="auto" class="btn" type="button" title="Let the model keep inventing scenes on its own"><span class="sw"></span>Auto</button>
+      <button id="land" class="btn" type="button" title="Bring the swarm home">Land</button>
+    </form>
+    <div id="examples"><span id="mode-hint"></span><span class="label">Try:</span></div>
+  </div>
+
+  <div id="side">
+    <div id="status">
+      <div><div class="k">State</div><div id="state" class="v">&ndash;</div></div>
+      <div><div class="k">Show clock</div><div id="clock" class="v">0:00.0</div></div>
+      <div><div class="k">Min separation</div><div id="minsep" class="v">&ndash;</div></div>
+      <div><div class="k">Drones lit</div><div id="lit" class="v">&ndash;</div></div>
+      <div id="meta-line"></div>
+    </div>
+    <div id="log-head"><span>Model &amp; safety log</span><span id="log-count"></span></div>
+    <div id="log"><div id="log-empty">Nothing yet. Send a request below.</div></div>
+  </div>
+</div>
+<script>
+  // Show any uncaught error on the page instead of failing silently.
+  window.showViewerError = function (msg) {
+    var el = document.getElementById("error");
+    el.style.display = "block";
+    el.textContent += (el.textContent ? "\n" : "") + msg;
+  };
+  window.addEventListener("error", function (e) { window.showViewerError("Error: " + (e.message || e)); });
+  window.addEventListener("unhandledrejection", function (e) {
+    window.showViewerError("Error: " + ((e.reason && e.reason.message) || e.reason));
+  });
+</script>
+<script type="module" src="./live.js"
+  onerror="showViewerError('Could not load live.js or three.js from the CDN (are you offline?).')"></script>
+</body>
+</html>

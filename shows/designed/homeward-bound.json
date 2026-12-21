@@ -1,0 +1,426 @@
+{
+  "title": "Homeward Bound",
+  "brief": "a journey through space: a rocket launch, a ringed planet, a comet, and a welcome home",
+  "duration_s": 120.0,
+  "prompts": [],
+  "scenes": [
+    {
+      "name": "Rocket Launch",
+      "caption": "Ignition... and liftoff! Our journey begins.",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "polygon",
+          "weight": 5.0,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 56.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -0.3,
+              -1.0
+            ],
+            [
+              0.3,
+              -1.0
+            ],
+            [
+              0.3,
+              1.0
+            ],
+            [
+              -0.3,
+              1.0
+            ]
+          ],
+          "text": "",
+          "color": "#ffffff",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "polygon",
+          "weight": 2.0,
+          "center": [
+            0.0,
+            0.0,
+            36.0
+          ],
+          "size": 16.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "text": "",
+          "color": "#ff2020",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "polygon",
+          "weight": 1.5,
+          "center": [
+            0.0,
+            0.0,
+            -20.0
+          ],
+          "size": 18.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [
+            [
+              -0.9,
+              1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -0.3,
+              -0.2
+            ],
+            [
+              0.3,
+              -0.2
+            ],
+            [
+              1.0,
+              -1.0
+            ],
+            [
+              0.9,
+              1.0
+            ]
+          ],
+          "text": "",
+          "color": "#ff3030",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "polygon",
+          "weight": 4.0,
+          "center": [
+            0.0,
+            0.0,
+            -41.0
+          ],
+          "size": 25.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [
+            [
+              -0.6,
+              1.0
+            ],
+            [
+              0.6,
+              1.0
+            ],
+            [
+              0.3,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              -0.3,
+              0.0
+            ]
+          ],
+          "text": "",
+          "color": "#ffe030",
+          "color2": "#ff6000",
+          "gradient": "vertical"
+        }
+      ],
+      "motion": {
+        "kind": "bob",
+        "period_s": 10.0,
+        "amplitude": 2.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 0.6
+      },
+      "transition_s": 12.0,
+      "transition_style": "morph",
+      "hold_s": 5.5
+    },
+    {
+      "name": "Ringed Planet",
+      "caption": "A giant world, crowned in ice",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "disc",
+          "weight": 0.6,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 40.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#ffb020",
+          "color2": "#c86400",
+          "gradient": "radial"
+        },
+        {
+          "kind": "ring",
+          "weight": 0.4,
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": 76.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 72.0,
+          "roll_deg": -18.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#40f0ff",
+          "color2": "",
+          "gradient": "none"
+        }
+      ],
+      "motion": {
+        "kind": "spin",
+        "period_s": 60.0,
+        "amplitude": 0.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 3.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "burst",
+      "hold_s": 5.5
+    },
+    {
+      "name": "Blazing Comet",
+      "caption": "A comet blazes across the dark between worlds",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "disc",
+          "weight": 0.12,
+          "center": [
+            45.0,
+            0.0,
+            32.0
+          ],
+          "size": 14.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#ffffff",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "ring",
+          "weight": 0.08,
+          "center": [
+            45.0,
+            0.0,
+            32.0
+          ],
+          "size": 22.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#cfe8ff",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "line",
+          "weight": 0.3,
+          "center": [
+            -2.5,
+            0.0,
+            -5.5
+          ],
+          "size": 120.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 38.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#8a2be2",
+          "color2": "#4fa8ff",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "line",
+          "weight": 0.25,
+          "center": [
+            -6.0,
+            4.0,
+            -0.5
+          ],
+          "size": 105.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 42.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#6a1fd0",
+          "color2": "#3a7bff",
+          "gradient": "horizontal"
+        },
+        {
+          "kind": "line",
+          "weight": 0.25,
+          "center": [
+            1.0,
+            -4.0,
+            -10.0
+          ],
+          "size": 105.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 34.0,
+          "filled": false,
+          "points": [],
+          "text": "",
+          "color": "#9b30ff",
+          "color2": "#5ab0ff",
+          "gradient": "horizontal"
+        }
+      ],
+      "motion": {
+        "kind": "wave",
+        "period_s": 10.0,
+        "amplitude": 3.0
+      },
+      "light_fx": {
+        "kind": "twinkle",
+        "period_s": 2.0
+      },
+      "transition_s": 12.0,
+      "transition_style": "ripple",
+      "hold_s": 4.7
+    },
+    {
+      "name": "Welcome Home",
+      "caption": "Welcome home, travellers",
+      "responds_to": "",
+      "parts": [
+        {
+          "kind": "disc",
+          "weight": 300.0,
+          "center": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "size": 50.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#1e6fff",
+          "color2": "#2ecc40",
+          "gradient": "radial"
+        },
+        {
+          "kind": "heart",
+          "weight": 80.0,
+          "center": [
+            0.0,
+            -6.0,
+            -5.0
+          ],
+          "size": 20.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": true,
+          "points": [],
+          "text": "",
+          "color": "#ffc23a",
+          "color2": "",
+          "gradient": "none"
+        },
+        {
+          "kind": "text",
+          "weight": 120.0,
+          "center": [
+            0.0,
+            0.0,
+            34.0
+          ],
+          "size": 50.0,
+          "yaw_deg": 0.0,
+          "tilt_deg": 0.0,
+          "roll_deg": 0.0,
+          "filled": false,
+          "points": [],
+          "text": "HOME",
+          "color": "#ffd27a",
+          "color2": "",
+          "gradient": "none"
+        }
+      ],
+      "motion": {
+        "kind": "pulse",
+        "period_s": 10.0,
+        "amplitude": 0.08
+      },
+      "light_fx": {
+        "kind": "beat_pulse",
+        "period_s": 1.2
+      },
+      "transition_s": 12.0,
+      "transition_style": "blackout",
+      "hold_s": 7.8
+    }
+  ]
+}
